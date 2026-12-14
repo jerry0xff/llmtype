@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070710">
+<meta name="description" content="Dictate in Mandarin and polish your writing with offline AI models. Unlimited local tokens, with no per-token fees.">
+<title>LLMType — Voice to text, on your device</title>
+<style>:root{color-scheme:dark;--ink:#f5f4fd;--muted:#aaa9bf;--purple:#ba9aff;--edge:#ffffff21;font-family:Inter,"Helvetica Neue",Arial,"PingFang SC",sans-serif;background:#07070e;color:var(--ink);scroll-behavior:smooth}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{overflow-x:clip;background:radial-gradient(ellipse 52% 500px at 78% 300px,#24174868,transparent),#07070e}
+a,button{color:inherit;text-decoration:none;font:inherit;touch-action:manipulation}button{cursor:pointer;border:0;background:none;padding:0}a,button,summary{outline-offset:5px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #c6abff}
+.wrap{width:min(1200px,88%);margin-inline:auto}header,footer,.brand,nav,.tools,#lang,.actions,.primary,.secondary,.eyebrow,.demo-head,.demo-title,.modes,.demo-body,.sound,.card a{display:flex;align-items:center}
+header,footer,.demo-head,.card a{justify-content:space-between}
+header{height:88px;position:relative;z-index:2;border-bottom:1px solid #ffffff13}
+.brand{font-weight:720;letter-spacing:-.45px;font-size:25px;gap:11px}
+.mark{display:flex;gap:3px;align-items:center;transform:skew(-12deg)}.mark i{width:4px;height:11px;background:#ae8aff;border-radius:5px}.mark i:nth-child(2){height:23px}.mark i:nth-child(3){height:32px;background:#dfccff}.mark i:nth-child(4){height:19px}
+nav{gap:38px;position:absolute;left:50%;transform:translateX(-50%)}nav a,#lang,footer>a:last-child{color:#c1bfd1;font-size:14px}nav a:hover,#lang:hover,footer a:hover{color:white}
+.tools{gap:23px}#lang{gap:7px;min-height:40px}.globe{height:16px;width:16px;border:1.3px solid;border-radius:50%;position:relative}.globe:before,.globe:after{content:"";position:absolute;inset:0 3px;border-inline:1px solid;border-radius:50%}.globe:after{inset:46% 0 auto;border:0;border-top:1px solid}
+.get,.primary,.secondary,.motion,.run,.card a,.modes button,summary{transition:background .25s,color .25s,box-shadow .25s,transform .25s,border-color .25s}.get{padding:10px 17px;border:1px solid #ffffff38;border-radius:40px;font-size:14px}
+.hero{min-height:clamp(540px,44vw,630px);position:relative;display:flex;align-items:center;isolation:isolate}
+.copy{padding:48px 0;width:56%}.copy a{pointer-events:auto}
+.eyebrow{font:500 11px/1.5 Menlo,monospace;letter-spacing:.17em;color:#c5a9ff;gap:11px}
+.eyebrow i{width:7px;height:7px;border-radius:100%;background:#c29bff;box-shadow:0 0 12px #b183ff;animation:pulse 2.8s ease-in-out infinite}
+h1{font-size:clamp(60px,6.42vw,94px);letter-spacing:-.028em;line-height:1.035;font-weight:600;margin:25px 0 24px}
+h1 em{font-style:normal;color:transparent;background:linear-gradient(105deg,#dfd5ff 3%,#b89bff 40%,#9772ff 74%,#c683ff);background-clip:text;-webkit-background-clip:text;padding-right:.09em}
+.copy p{font-size:clamp(16px,1.28vw,19px);line-height:1.65;max-width:460px;width:90%;color:#b2b1c5;letter-spacing:-.015em}
+.actions{gap:14px;margin-top:33px;flex-wrap:wrap}.primary,.secondary{padding:0 23px;min-height:53px;border-radius:32px;font-size:15px;gap:11px;font-weight:550}
+.primary{background:#d6c7ff;color:#171025;box-shadow:0 0 38px #9468ff20,inset 0 1px 1px #ffffffaa}
+.primary:hover{background:#e6dcff;box-shadow:0 0 40px #a589ff46;transform:translateY(-2px)}
+.arrow{font-size:21px;line-height:1;margin-top:-3px}.secondary{border:1px solid #ffffff30}.secondary:hover,.get:hover,.motion:hover{background:#ffffff0e;border-color:#ffffff72}
+.play{display:block;width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.visual{position:absolute;z-index:-1;inset:0 -6% 0 42%;touch-action:pan-y}
+canvas{display:block;width:100%;height:100%;mask-image:radial-gradient(ellipse 56% 58%,black 65%,transparent 99%)}
+.motion{position:absolute;bottom:7%;right:10%;width:35px;height:35px;border-radius:50%;background:#0d0a1a80;border:1px solid #ffffff33;color:#d3c4ed;display:grid;place-items:center;font-size:13px}
+.motion .play,.run .play{margin-left:3px}
+.demo{position:relative;border-radius:24px;background:linear-gradient(120deg,#191528 0%,#0d0d18 47%,#141223);padding:24px 32px 33px;box-shadow:inset 0 1px #ffffff0e}
+.demo{border:1px solid #48385f}
+.demo-title{gap:12px;font-size:18px;font-weight:550;letter-spacing:-.035em}
+.mini{width:17px;height:18px;background:repeating-linear-gradient(to right,#c4a2ff 0 2px,transparent 2px 4px);clip-path:polygon(0 38%,23% 38%,23% 16%,41% 16%,41% 0,60% 0,60% 23%,81% 23%,81% 36%,100% 36%,100% 65%,81% 65%,81% 82%,60% 82%,60% 100%,41% 100%,41% 82%,23% 82%,23% 63%,0 63%)}
+.modes{background:#080812a8;border:1px solid var(--edge);border-radius:30px;padding:4px;gap:3px}
+.modes button{font-size:13px;color:#b4b2c9;padding:9px 18px;border-radius:30px}.modes [aria-pressed=true]{background:#353049;color:#faf8ff;box-shadow:inset 0 1px #ffffff24}
+.demo-body{margin-top:24px;gap:36px;align-items:stretch}.sound{gap:16px;min-height:46px;font-weight:550}.run{display:grid;place-items:center;background:#c7b2ff;color:#160c2b;border-radius:50%;width:46px;height:46px;flex:none}.run:hover{transform:scale(1.07);background:#e3d5ff}
+.meter{display:flex;gap:.72%;align-items:center;height:46px;flex:1;min-width:0}.meter i{background:#8871c1;flex:1;border-radius:4px;transition:background .2s}.meter .lit{background:#eadbff;box-shadow:0 0 8px #926aff}
+ 
+.benefits{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:14px;color:#c5bed7;margin-top:18px}
+.benefits strong{font-weight:600;color:#e5d9ff}
+.benefits>span:first-child{font:30px/1 Arial,sans-serif;color:#c59cff}
+.divider{width:1px;height:13px;background:#ffffff38;margin:0 4px}
+.caption{font-size:13px;line-height:1.5;color:#aea8c3}
+.source,.result{flex:1;min-width:0}
+.result{border-left:1px solid var(--edge);padding-left:36px}
+.modes{width:fit-content;min-height:46px}
+.original,.draft{font-size:clamp(16px,1.23vw,19px);line-height:1.65;margin-top:18px}
+.original{color:#bbb6cd}
+.draft{min-height:8.25em}
+.draft strong{display:block;color:#ede6ff;font-size:1.08em;font-weight:600;margin-bottom:7px}
+.draft p+p{margin-top:4px}
+.draft b{font-weight:550;color:#ccaeff}
+.typing:after{content:"";border-right:2px solid #ae8aff;margin-left:3px}
+.block{padding-top:110px}h2{font-size:clamp(38px,4.5vw,66px);font-weight:550;letter-spacing:-.032em;line-height:1.15;margin:14px 0 37px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#0e0e18;border:1px solid var(--edge);border-radius:18px;display:flex;flex-direction:column;align-items:start;padding:25px;transition:transform .3s,border-color .3s,background .3s}
+.card:hover,.card:focus-within{transform:translateY(-4px);border-color:#8a68c9;background:#17142a}.card small{font:12px Menlo,monospace;color:#c1a1ff}.card h3{font-size:24px;letter-spacing:-.04em;margin:21px 0 10px;font-weight:550}.card p,details p{font-size:15px;line-height:1.7;color:var(--muted)}.card p{padding-bottom:24px}.card a{border-top:1px solid var(--edge);width:100%;padding-top:18px;margin-top:auto;font-size:14px}.card a:hover{color:var(--purple)}
+.faq{display:grid;grid-template-columns:1fr 2fr;gap:30px;padding-bottom:90px}details{border-bottom:1px solid var(--edge)}summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;cursor:pointer;font-size:18px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:23px;color:#c9aaff}details[open] summary:after{content:"−"}details p{padding:0 24px 24px 0}footer{border-top:1px solid var(--edge);padding:30px 0 43px}
+:lang(zh-CN) h1{letter-spacing:-.055em;line-height:1.14}:lang(zh-CN) .copy p{line-height:1.85}
+@keyframes pulse{50%{box-shadow:0 0 18px 4px #a477ff8c}}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){.copy,.demo,details[open] p,.show{animation:appear .62s both}.demo{animation-delay:.12s}.copy p{animation:appear .64s .09s both}}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.hero{min-height:510px}.wrap{width:90%}.primary,.secondary{padding:0 17px;font-size:14px}.demo-body{gap:24px}.result{padding-left:24px}.copy p{width:94%}nav{gap:20px}}
+@media(max-width:780px){nav{display:none}.hero{display:block;min-height:0}.copy{width:100%;padding:52px 0 0}.copy p{width:100%;max-width:520px}.visual{position:relative;inset:auto;margin:-16px -5% 16px;height:clamp(305px,77vw,430px)}.motion{right:7%;bottom:10%}header{height:73px}.tools{gap:14px}.brand{font-size:22px}.get{font-size:13px;padding:9px 14px}.actions{margin-top:24px;gap:10px}.demo{padding:21px}.demo-head,.demo-body{flex-direction:column;align-items:stretch;gap:18px}.modes button{flex:1;padding:10px 5px}.sound{width:100%}.result{padding:20px 0 0;border:0;border-top:1px solid var(--edge)}.modes{width:100%}.original,.draft{margin-top:12px}.demo-head{gap:7px}.caption{font-size:12px}.benefits{font-size:13px;gap:7px}.draft{min-height:11em}.block{padding-top:74px}.faq{display:block;padding-bottom:68px}h1{font-size:clamp(43px,12.7vw,76px);margin:21px 0}.demo-body{margin-top:15px}.cards{gap:11px}.card{padding:18px}.card h3{font-size:21px}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.card h3{margin:12px 0 5px}.card p{padding-bottom:15px}.card a{padding-top:14px}.primary,.secondary{font-size:13px;padding:0 14px;min-height:47px;gap:7px}.tools{gap:12px}.globe{display:none}.get{padding:8px 11px}.copy{padding-top:42px}.mark{gap:2px}.mark i{width:3px}.demo{border-radius:18px}.demo:before{border-radius:19px}.hero .eyebrow{font-size:10px}.visual{margin-top:-10px}}
+@media(max-width:370px){.divider{display:none}.benefits>span:last-child{flex-basis:100%;padding-left:32px}.actions{gap:7px}.actions a{font-size:12px;padding:0 10px}.get{display:none}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+@media(min-width:781px) and (max-width:960px){h1{font-size:6.6vw}}
+@media(prefers-reduced-motion:no-preference){
+  .card.arrive{animation:appear .55s ease-out backwards;animation-delay:var(--delay)}
+  .primary:hover .arrow{animation:dip .72s ease-in-out infinite}
+  .mark:hover i{animation:beat .65s alternate infinite}
+  .mark:hover i:nth-child(even){animation-delay:-.45s}
+  .playing .meter i{animation:beat .36s ease-in-out infinite alternate;animation-delay:var(--delay)}
+}
+@keyframes dip{50%{transform:translateY(3px)}}
+@keyframes beat{to{transform:scaleY(.48)}}
+</style>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="#top" aria-label="LLMType"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>LLMType</a>
+  <nav><a href="#demo" data-zh="交互演示">Demo</a><a href="#downloads" data-zh="下载">Downloads</a><a href="#faq" data-zh="常见问题">FAQ</a></nav>
+  <div class="tools"><button id="lang" aria-label="切换到中文" title="中文"><span class="globe"></span><span id="language">中文</span></button><a class="get" href="#downloads"><span data-zh="立即下载">Get the app</span> ↗</a></div>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="copy">
+      <div class="eyebrow"><i></i><span data-zh="离线 AI 语音输入">OFFLINE AI DICTATION</span></div>
+      <h1><span data-zh="开口说，">Speak freely.</span><br><em data-zh="落笔成文。">Write clearly.</em></h1>
+      <p data-zh="用普通话说出想法，离线模型在你的设备上完成转写和润色，写成可以直接发送的消息。">Turn spoken Mandarin into a message you can send. Offline models transcribe and polish it on your device.</p>
+      <div class="benefits"><span aria-hidden="true">∞</span><strong data-zh="本地 Token 不限量">Unlimited local tokens</strong><span class="divider" aria-hidden="true"></span><span data-zh="不按 Token 收费">No per-token fees</span></div>
+      <div class="actions">
+        <a class="primary" href="#downloads"><span class="arrow" aria-hidden="true">↓</span><span data-zh="下载 LLMType">Download LLMType</span></a>
+        <a class="secondary" href="#demo" id="watch"><i class="play"></i><span data-zh="观看演示">See it in action</span></a>
+      </div>
+    </div>
+    <div class="visual">
+      <canvas aria-hidden="true"></canvas>
+      <button class="motion" aria-label="Pause animation"><span aria-hidden="true">Ⅱ</span></button>
+    </div>
+  </section>
+  <section class="wrap demo" id="demo">
+    <div class="demo-head">
+      <div class="demo-title"><i class="mini"></i><span data-zh="口述演示">Dictation demo</span></div>
+      <span class="caption" data-zh="示例场景 · 发布前的团队通知">Illustrative example · Mandarin translated into English</span>
+    </div>
+    <div class="demo-body">
+      <div class="source">
+        <div class="sound"><button class="run" aria-label="Play text demo"><i class="play"></i></button><span data-zh="口述底稿">Original</span><div class="meter" aria-hidden="true"></div></div>
+        <p class="original"></p>
+      </div>
+      <div class="result">
+        <div class="modes" role="group" aria-label="Draft style"><button aria-pressed="false" data-zh="轻度整理">Clean up</button><button aria-pressed="true" data-zh="润色">Polish</button></div>
+        <div class="draft"></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="downloads">
+    <div class="eyebrow" data-zh="下载中心">DOWNLOADS</div>
+    <h2 data-zh="选择你的设备">Choose your platform.</h2>
+    <div class="cards"><article class="card"><small>v1.0.3 · Beta</small><h3 data-zh="macOS">macOS</h3><p data-zh="Apple Silicon · macOS 14 及以上">Apple Silicon · macOS 14 or later</p><a href="https://github.com/jerry0xff/llmtype/releases/download/beta-20261214/LLMType-Mac-arm64.zip" download><span data-zh="下载 ZIP">Download ZIP</span><span aria-hidden="true">↓</span></a></article>
+<article class="card"><small>v1.0.3 · Beta</small><h3 data-zh="Windows">Windows</h3><p data-zh="x64 · .NET Framework 4.8">x64 · .NET Framework 4.8</p><a href="https://github.com/jerry0xff/llmtype/releases/download/beta-20261214/LLMType-Windows-x64.zip" download><span data-zh="下载 ZIP">Download ZIP</span><span aria-hidden="true">↓</span></a></article>
+<article class="card"><small>v0.6.11 · Beta</small><h3 data-zh="Android">Android</h3><p data-zh="Android 12 及以上 · 输入法">Android 12 or later · Keyboard</p><a href="https://github.com/jerry0xff/llmtype/releases/download/beta-20261214/LLMType-Android-0.6.11.apk" download><span data-zh="下载 APK">Download APK</span><span aria-hidden="true">↓</span></a></article>
+<article class="card"><small>v1.0.3 · Beta</small><h3 data-zh="iPhone 模拟器">iPhone Simulator</h3><p data-zh="Mac 上的 Xcode · 仅限模拟器">Xcode on Mac · Simulator only</p><a href="https://github.com/jerry0xff/llmtype/releases/download/beta-20261214/LLMType-iPhone-Simulator.zip" download><span data-zh="下载模拟器包">Simulator ZIP</span><span aria-hidden="true">↓</span></a></article></div>
+  </section>
+  <section class="wrap block faq" id="faq"><h2 data-zh="常见问题">FAQ</h2><div><details><summary data-zh="如何开始口述？">How do I start dictating?</summary><p data-zh="打开应用并允许使用麦克风。Mac 按 Control + Option + 空格，Windows 按 Ctrl + Alt + 空格，再按一次停止。Android 在系统设置中启用 LLMType 键盘，在输入框选中它，点「语音」。">Open the app and allow microphone access. On Mac, press Control + Option + Space. On Windows, press Ctrl + Alt + Space. Press again to stop. On Android, enable the LLMType keyboard, select it in a text field and tap Voice.</p></details>
+<details><summary data-zh="如何手动编辑和重新润色？">Can I edit the result?</summary><p data-zh="可以选择底稿、轻度整理或润色，手动修改细节，重新润色，再复制或插入。上方演示使用预设的团队通知示例。">Choose the original transcript, a light cleanup or a polished version. Edit names and details, polish again, then copy or insert the draft. The demo shows a prepared example of a team update.</p></details>
+<details><summary data-zh="Token 不限量是什么意思？">What does “unlimited local tokens” mean?</summary><p data-zh="转写和润色使用本机算力，没有每月 Token 配额，也不按 Token 收费。可以反复修改和润色。每段录音的时长和单次能处理的文本长度仍受版本和设备限制。">Local transcription and rewriting use your device’s computing power. There’s no monthly token allowance or per-token charge, so you can revise a draft as often as you like. Recording length and the amount of text processed in one pass still depend on your device and app version.</p></details>
+<details><summary data-zh="可以离线使用吗？">Does dictation work offline?</summary><p data-zh="测试包内含基础模型，转写和润色可以在本机离线完成。Android 可选的高质量模型需要另外下载。">The beta includes basic models for local transcription and rewriting. Optional Android quality models require a separate download.</p></details>
+<details><summary data-zh="拼音打错了怎么办？">Can I correct a Pinyin typo?</summary><p data-zh="试着输入 beijign，可以从候选中选「北京」，也可以保留原拼写。">Try typing beijign. You can choose 北京 from the suggestions or keep the letters you typed.</p></details>
+<details><summary data-zh="iPhone 真机可以直接安装吗？">Can I install it on an iPhone?</summary><p data-zh="当前提供模拟器包，需要 Apple Silicon Mac、Xcode 和 iOS 17 或更高版本的模拟器运行时。普通 iPhone 暂无公开安装入口。">The current iPhone build runs in the iOS 17 or later simulator on an Apple Silicon Mac with Xcode. A public build for physical iPhones is not available yet.</p></details></div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>LLMType</a><a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a></footer>
+<script>const one = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const examples = {
+  en: {
+    original: '“Um, about Friday’s launch, we’re still seeing checkout errors. Maya, can you check the logs by noon tomorrow? And I’ll, I’ll rerun the payment tests. Let’s decide at three tomorrow if we can still launch on Friday.”',
+    clean: 'We’re still seeing checkout errors ahead of Friday’s launch. Maya, can you check the logs by noon tomorrow? I’ll rerun the payment tests. Let’s decide at 3 PM tomorrow whether we can launch on Friday.',
+    polished: [
+      ['Friday launch at risk', ''],
+      ['', 'Checkout errors are still occurring.'],
+      ['Maya', 'Please check the logs by noon tomorrow.'],
+      ['My task', 'Rerun the payment tests.'],
+      ['Tomorrow at 3 PM', 'We’ll decide whether to launch on Friday.']
+    ]
+  },
+  zh: {
+    original: '“嗯，周五上线这个事儿啊，现在结账还是会报错。小雅，明天中午之前你能不能查一下日志？然后我，我再跑一遍支付测试。咱们明天下午三点再定，周五到底能不能上。”',
+    clean: '周五计划上线，但现在结账还是会报错。小雅，明天中午前你能查一下日志吗？我再跑一遍支付测试。咱们明天下午三点再决定周五能不能上线。',
+    polished: [
+      ['周五上线存在风险', ''],
+      ['', '目前结账仍会报错。'],
+      ['小雅', '请在明天中午前排查日志。'],
+      ['我来负责', '重新跑一遍支付测试。'],
+      ['明天下午 3 点', '一起决定周五是否上线。']
+    ]
+  }
+};
+const controls = all('.modes button');
+const meter = one('.meter');
+const run = one('.run');
+let zh = false, selected = 1, demoTimer = 0;
+const textNodes = all('[data-zh]').map(el => [el,el.textContent]);
+const bars = Array.from({length:57},(_,index)=>{
+  const bar = document.createElement('i');
+  bar.style.height = 5+40*Math.abs(Math.sin(index*.47)*Math.cos(index*.135))*(.52+.48*Math.cos(index*2.9)**2)+'px';
+  bar.style.setProperty('--delay',-(index%9)*.09+'s');
+  meter.append(bar);
+  return bar;
+});
+function labelDemo(){
+  one('.sound').classList.toggle('playing',Boolean(demoTimer));
+  run.setAttribute('aria-label',demoTimer ? (zh?'停止演示':'Stop demo') : (zh?'播放文字演示':'Play text demo'));
+  run.innerHTML = demoTimer ? 'Ⅱ' : '<i class="play"></i>';
+}
+function stopDemo(){
+  clearInterval(demoTimer);
+  demoTimer = 0;
+  labelDemo();
+}
+function showDraft(index, progress = 1){
+  selected = index;
+  const example = zh ? examples.zh : examples.en;
+  one('.original').textContent = example.original;
+  controls.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+  const draft = one('.draft');
+  const rows = index === 0 ? [['',example.clean]] : example.polished;
+  const length = rows.reduce((sum,[key,value])=>sum+key.length+value.length,0);
+  let remaining = Math.ceil(length*progress);
+  draft.replaceChildren();
+  for(const [key,value] of rows){
+    if(remaining<=0) break;
+    const line = document.createElement(value ? 'p' : 'strong');
+    if(key){
+      const label = document.createElement(value ? 'b' : 'span');
+      label.textContent = key.slice(0,remaining);
+      line.append(label);
+      remaining -= key.length;
+    }
+    if(value && remaining>0){
+      const separator = !key ? '' : zh ? (key==='我来负责'?'':'，') : ' — ';
+      line.append(separator+value.slice(0,remaining));
+      remaining -= value.length;
+    }
+    draft.append(line);
+  }
+  if(progress<1)draft.lastElementChild?.classList.add('typing');
+  bars.forEach((bar,i)=>bar.classList.toggle('lit',i<bars.length*progress));
+}
+controls.forEach((button,index)=>button.onclick=()=>{
+  stopDemo();
+  showDraft(index);
+  if(!reduced.matches) one('.draft').animate([{opacity:.35,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:290});
+});
+function playDemo(){
+  if(demoTimer){stopDemo();showDraft(selected);return}
+  if(reduced.matches){showDraft(1-selected);return}
+  const started = performance.now();
+  showDraft(0,0);
+  demoTimer = setInterval(()=>{
+    const elapsed = performance.now()-started;
+    const stage = elapsed<4800 ? 0 : 1;
+    showDraft(stage,Math.min(1,(elapsed-stage*4800)/3200));
+    if(elapsed>=8000){stopDemo();showDraft(1)}
+  },60);
+  labelDemo();
+}
+run.onclick = playDemo;
+one('#watch').onclick = ()=>{stopDemo();playDemo()};
+showDraft(1);
+const canvas=one('canvas'), ctx=canvas.getContext('2d');
+const motion=one('.motion');
+let width, height, frame, previous=0, time=0, paused=reduced.matches, visible=true;
+let pointerX=0,pointerY=0,aimX=0,aimY=0;
+const TAU=Math.PI*2;
+let seed=312;
+function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+const particles=Array.from({length:900},()=>[random()*TAU,random(),random(),random()]);
+function draw(){
+  const size = Math.min(width*.76,height*.92);
+  ctx.clearRect(0,0,width,height);
+  ctx.save();
+  ctx.translate(width*.505+pointerX*10,height*.5+pointerY*10);
+  ctx.scale(size,size);
+  ctx.rotate(-.39+pointerX*.12);
+  const halo=ctx.createRadialGradient(0,0,.05,0,0,.59);
+  halo.addColorStop(0,'#110e2200');halo.addColorStop(.51,'#603bd242');halo.addColorStop(.75,'#5027a524');halo.addColorStop(1,'#30105800');
+  ctx.fillStyle=halo;ctx.fillRect(-1,-1,2,2);
+  ctx.globalCompositeOperation='lighter';
+  const phase=time*.42;
+  for(const [angle,distance,speed,opacity] of particles){
+    const r=.28+distance*.43;
+    const a=angle+time*(.016+.03*speed);
+    const dot=(.0006+speed*speed*.0016);
+    ctx.fillStyle='rgba(164,139,255,'+(.09+opacity*.6*(.6+.4*Math.sin(angle*13+time)))+')';
+    ctx.fillRect(r*Math.cos(a),r*Math.sin(a)*.88,dot,dot);
+  }
+  // A rotating bundle of luminous strands, each sampled along a rippling closed curve.
+  const stacks=width<500?76:106;
+  const steps=width<500?180:260;
+  const profiles=[];
+  for(let i=0;i<=steps;i++){
+    const a=i/steps*TAU;
+    const wave=a*3+phase+pointerY*.52;
+    const radius=.331+.046*Math.sin(wave)+.03*Math.sin(a*2-phase*.65);
+    profiles.push([Math.cos(a),Math.sin(a),radius,Math.cos(wave),Math.sin(wave),Math.sin(a*2+phase),Math.cos(a*2+phase)]);
+  }
+  const light=ctx.createLinearGradient(-.36,-.25,.35,.26);
+  light.addColorStop(0,'#695fff');light.addColorStop(.22,'#728aff');light.addColorStop(.45,'#e0b6ff');light.addColorStop(.66,'#ae64ff');light.addColorStop(1,'#6450fa');
+  ctx.strokeStyle=light;
+  for(let j=0;j<stacks;j++){
+    const b=j/stacks*TAU;
+    const u=Math.cos(b),v=Math.sin(b);
+    ctx.beginPath();
+    for(let i=0;i<=steps;i++){
+      const [x,y,r,c,s,m,n]=profiles[i];
+      const across=.103*(u*c-v*s)+.023*v*m;
+      const depth=.098*(u*s+v*c);
+      const px=(r+across)*x+.046*v*n;
+      const py=(r+across)*y*.89+depth*.82+.018*u*m;
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    }
+    ctx.globalAlpha=(.14+.18*(1+Math.cos(b*5+phase))*.5)*(145/stacks);
+    ctx.lineWidth=(j%11===0?1.06:.57)/size;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function tick(now){
+  if(now-previous>32){
+    time+=Math.min((now-previous)/1000,.06);
+    previous=now;
+    pointerX+=(aimX-pointerX)*.08;
+    pointerY+=(aimY-pointerY)*.08;
+    draw();
+  }
+  frame=requestAnimationFrame(tick);
+}
+function syncMotion(){
+  cancelAnimationFrame(frame);
+  motion.innerHTML=paused?'<i class="play"></i>':'<span aria-hidden="true">Ⅱ</span>';
+  motion.setAttribute('aria-label',paused?(zh?'开启动效':'Play animation'):(zh?'暂停动效':'Pause animation'));
+  if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
+}
+motion.onclick=()=>{paused=!paused;syncMotion()};
+reduced.onchange=()=>{paused=reduced.matches;stopDemo();showDraft(selected);syncMotion()};
+document.addEventListener('visibilitychange',syncMotion);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(canvas);
+new ResizeObserver(()=>{
+  width=canvas.clientWidth;height=canvas.clientHeight;
+  const ratio=Math.min(devicePixelRatio,2);
+  canvas.width=width*ratio;canvas.height=height*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);draw();
+}).observe(canvas);
+canvas.onpointermove=e=>{aimX=e.offsetX/width-.5;aimY=e.offsetY/height-.5};
+canvas.onpointerleave=()=>{aimX=aimY=0};
+one('#lang').onclick=()=>{
+  zh=!zh;
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title=zh?'LLMType · 本地语音输入':'LLMType — Voice to text, on your device';
+  for(const [el,en] of textNodes)el.textContent=zh?el.dataset.zh:en;
+  one('#language').textContent=zh?'EN':'中文';
+  one('#lang').setAttribute('aria-label',zh?'Switch to English':'切换到中文');
+  one('#lang').title=zh?'English':'中文';
+  one('.modes').setAttribute('aria-label',zh?'选择稿件':'Draft style');
+  if(!demoTimer)showDraft(selected);
+  labelDemo();syncMotion();
+};
+if(location.protocol==='file:'){
+  for(const link of all('.card a'))link.href='../种子测试/'+new URL(link.href).pathname.split('/').pop();
+}
+
+const reveal = new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(!entry.isIntersecting) continue;
+    entry.target.classList.add('arrive');
+    reveal.unobserve(entry.target);
+  }
+});
+all('.card').forEach((card,index)=>{
+  card.style.setProperty('--delay',index*.075+'s');
+  reveal.observe(card);
+});
+</script>
+</body></html>
